@@ -9,6 +9,9 @@ pub struct HutsFilterResult {
     pub sanitized_state: String,
     pub system: String,
     pub max_capacity: i32,
+    pub elevation: i32,
+    pub elevation_gain: i32,
+    pub mileage_one_way: String,
     pub point: Vec<f64>,
     pub image_links: Vec<String>
 }
@@ -30,6 +33,9 @@ impl HutsFilterResult {
             sanitized_state: row.try_get("sanitizedstate")?, 
             system: row.try_get("system")?, 
             max_capacity: row.try_get("maxcapacity")?,
+            elevation: row.try_get("elevation")?,
+            elevation_gain: row.try_get("elevationgain")?,
+            mileage_one_way: row.try_get("mileageoneway")?,
             point: vec![row.try_get("longitude")?, row.try_get("latitude")?],
             image_links: image_links
         })
